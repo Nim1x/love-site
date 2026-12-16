@@ -9,6 +9,7 @@ body {
     font-family: 'Segoe UI', Tahoma, sans-serif;
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 20px;
@@ -24,7 +25,7 @@ body {
 }
 
 h1 {
-    color: #000; /* Чёрный текст */
+    color: #000;
     font-size: 1.8rem;
     margin-bottom: 30px;
     line-height: 1.3;
@@ -33,8 +34,8 @@ h1 {
 input[type="text"] {
     width: 100%;
     padding: 14px 20px;
-    font-size: 1.2rem; /* Крупный шрифт для телефонов */
-    border: 3px solid #fff; /* Белая рамка */
+    font-size: 1.2rem;
+    border: 3px solid #fff;
     border-radius: 12px;
     background: #fff;
     color: #000;
@@ -45,7 +46,7 @@ input[type="text"] {
 }
 
 input[type="text"]:focus {
-    box-shadow: 0 0 0 4px #d8a7ff; /* Фиолетовое свечение */
+    box-shadow: 0 0 0 4px #d8a7ff;
 }
 
 button {
@@ -53,8 +54,8 @@ button {
     font-size: 1.2rem;
     font-weight: bold;
     color: #000;
-    background: #fff; /* Белая кнопка */
-    border: 3px solid #fff; /* Белая рамка */
+    background: #fff;
+    border: 3px solid #fff;
     border-radius: 12px;
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -62,7 +63,7 @@ button {
 }
 
 button:hover {
-    background: #f2e6ff; /* Легкий фиолетовый */
+    background: #f2e6ff;
 }
 
 button:active {
@@ -76,8 +77,8 @@ button:active {
     min-height: 1.5em;
 }
 
-.message.success { color: #2e7d32; } /* Зеленый */
-.message.error { color: #c62828; } /* Красный */
+.message.success { color: #2e7d32; }
+.message.error { color: #c62828; }
 
 .images {
     display: flex;
@@ -97,7 +98,6 @@ button:active {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-
 .love-text {
     font-size: 1.3rem;
     color: #000;
@@ -108,6 +108,7 @@ button:active {
     h1 { font-size: 1.5rem; }
     .images img { width: 80px; height: 80px; }
 }
+
 /* --- Стили для кликабельного сердечка --- */
 .clickable-heart {
     cursor: pointer;
@@ -115,7 +116,7 @@ button:active {
 }
 
 .clickable-heart:hover {
-    transform: scale(1.15); /* Чуть увеличивается при наведении */
+    transform: scale(1.15);
 }
 
 .love-story {
@@ -123,12 +124,12 @@ button:active {
     font-size: 1.2rem;
     font-weight: bold;
     color: #000;
-    animation: pulse 2s infinite; /* Легкая анимация пульсации */
+    animation: pulse 2s infinite;
 }
 
 /* --- Стили для Галереи --- */
 .gallery-container {
-    max-width: 800px; /* Галерее нужно больше места */
+    max-width: 800px;
 }
 
 .carousel-wrapper {
@@ -143,32 +144,29 @@ button:active {
 .carousel-track {
     position: relative;
     width: 100%;
-    height: 350px; /* Высота галереи */
+    height: 350px;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* Сами картинки в карусели */
 .carousel-img {
     position: absolute;
-    width: 250px; /* Размер центральной картинки */
+    width: 250px;
     height: 300px;
     object-fit: cover;
     border-radius: 15px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.3);
     transition: all 0.4s ease;
-    border: 4px solid #fff; /* Белая рамка */
+    border: 4px solid #fff;
 }
 
-/* Центральная картинка (спереди, большая) */
 .carousel-img.center {
     z-index: 3;
     transform: scale(1) translateX(0);
     opacity: 1;
 }
 
-/* Левая картинка (сзади, уменьшенная) */
 .carousel-img.left {
     z-index: 2;
     transform: scale(0.7) translateX(-60%);
@@ -176,7 +174,6 @@ button:active {
     cursor: pointer;
 }
 
-/* Правая картинка (сзади, уменьшенная) */
 .carousel-img.right {
     z-index: 2;
     transform: scale(0.7) translateX(60%);
@@ -184,7 +181,6 @@ button:active {
     cursor: pointer;
 }
 
-/* Кнопки-стрелочки (белые) */
 .nav-btn {
     background: #fff;
     color: #000;
@@ -207,9 +203,9 @@ button:active {
     transform: scale(0.9);
 }
 
-/* Аудио плеер */
+/* Аудио плеер — ближе к блоку с текстом */
 .audio-player {
-    margin-top: 30px;
+    margin-top: 10px;
     width: 100%;
     display: flex;
     justify-content: center;
@@ -222,17 +218,223 @@ audio {
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
-/* Анимация пульсации для текста */
+/* Подпись под плеером — вплотную */
+.track-credit {
+    margin-top: 5px;
+    font-size: 0.95rem;
+    color: #000;
+}
+
 @keyframes pulse {
     0% { transform: scale(1); }
     50% { transform: scale(1.05); }
     100% { transform: scale(1); }
 }
 
-/* Адаптив для телефонов */
 @media (max-width: 600px) {
     .carousel-track { height: 250px; }
     .carousel-img { width: 180px; height: 220px; }
     .carousel-img.left { transform: scale(0.6) translateX(-70%); }
     .carousel-img.right { transform: scale(0.6) translateX(70%); }
+}
+
+/* Кнопка "Назад" */
+.back-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: #fff;
+    color: #000;
+    padding: 10px 18px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: background 0.2s, transform 0.1s;
+    z-index: 100;
+}
+
+.back-btn:hover {
+    background: #f2e6ff;
+}
+
+.back-btn:active {
+    transform: scale(0.95);
+}
+
+/* --- Страница с 20-летием --- */
+.birthday-container {
+    max-width: 650px;
+    z-index: 2;
+    position: relative;
+}
+
+.birthday-container h1 {
+    color: #000;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.birthday-text {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #000;
+    background: rgba(255, 255, 255, 0.65);
+    padding: 28px 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    margin-bottom: 25px;
+    backdrop-filter: blur(4px);
+    text-align: center;
+    max-width: 600px;
+}
+
+/* Отдельный блок с личным поздравлением */
+.personal-wish {
+    font-size: 1.25rem;
+    font-weight: bold;
+    line-height: 1.6;
+    color: #000;
+    background: rgba(255, 255, 255, 0.78);
+    padding: 22px 25px;
+    border-radius: 20px;
+    border: 3px solid #fff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    margin-bottom: 10px; /* уменьшили отступ до плеера */
+    max-width: 600px;
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+
+/* --- Разбросанные фото на фоне (17 штук, симметрично) --- */
+.scattered-photos {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.bg-photo {
+    position: absolute;
+    width: 120px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid #fff;
+    opacity: 0.45;
+    filter: grayscale(10%);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    transition: opacity 0.3s;
+}
+
+/* Ряд 1 (4 фото) */
+.p1  { top: 3%;  left: 5%;  transform: rotate(-6deg); }
+.p2  { top: 3%;  left: 28%; transform: rotate(5deg); }
+.p3  { top: 3%;  left: 52%; transform: rotate(-4deg); }
+.p4  { top: 3%;  left: 75%; transform: rotate(6deg); }
+
+/* Ряд 2 (4 фото) */
+.p5  { top: 26%; left: 8%;  transform: rotate(4deg); }
+.p6  { top: 26%; left: 31%; transform: rotate(-5deg); }
+.p7  { top: 26%; left: 55%; transform: rotate(6deg); }
+.p8  { top: 26%; left: 78%; transform: rotate(-4deg); }
+
+/* Ряд 3 (4 фото) */
+.p9  { top: 49%; left: 5%;  transform: rotate(-5deg); }
+.p10 { top: 49%; left: 28%; transform: rotate(6deg); }
+.p11 { top: 49%; left: 52%; transform: rotate(-4deg); }
+.p12 { top: 49%; left: 75%; transform: rotate(5deg); }
+
+/* Ряд 4 (4 фото) */
+.p13 { top: 72%; left: 8%;  transform: rotate(5deg); }
+.p14 { top: 72%; left: 31%; transform: rotate(-6deg); }
+.p15 { top: 72%; left: 55%; transform: rotate(4deg); }
+.p16 { top: 72%; left: 78%; transform: rotate(-5deg); }
+
+/* 17-е фото — по центру внизу */
+.p17 { top: 90%; left: 42%; transform: rotate(7deg); }
+
+@media (max-width: 600px) {
+    .bg-photo { width: 85px; height: 115px; opacity: 0.4; }
+    .birthday-container h1 { font-size: 1.5rem; }
+    .birthday-text { font-size: 1.05rem; padding: 18px; }
+
+    .personal-wish {
+        font-size: 1.1rem;
+        padding: 18px 20px;
+    }
+
+    /* На телефоне 2 колонки */
+    .p1  { top: 3%;  left: 5%; }
+    .p2  { top: 3%;  right: 5%; left: auto; }
+    .p3  { top: 17%; left: 5%; }
+    .p4  { top: 17%; right: 5%; left: auto; }
+    .p5  { top: 31%; left: 5%; }
+    .p6  { top: 31%; right: 5%; left: auto; }
+    .p7  { top: 45%; left: 5%; }
+    .p8  { top: 45%; right: 5%; left: auto; }
+    .p9  { top: 59%; left: 5%; }
+    .p10 { top: 59%; right: 5%; left: auto; }
+    .p11 { top: 73%; left: 5%; }
+    .p12 { top: 73%; right: 5%; left: auto; }
+    .p13 { top: 87%; left: 5%; }
+    .p14 { top: 87%; right: 5%; left: auto; }
+    .p15 { top: 95%; left: 5%; }
+    .p16 { top: 95%; right: 5%; left: auto; }
+    .p17 { top: 95%; left: 42%; }
+}
+
+/* Верхний кликабельный блок love.html */
+.top-header-link {
+    display: flex;
+    justify-content: center;
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+    margin-top: 60px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+}
+
+.top-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.top-birthday-text {
+    font-size: 1.6rem;
+    color: #000;
+    margin: 0;
+    padding: 0 15px;
+    line-height: 1.2;
+}
+
+.top-hint {
+    margin-top: 5px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #000;
+    animation: pulse 1.5s infinite;
+}
+
+.cake-icon {
+    display: inline-block;
+    cursor: pointer;
+    padding: 0 4px;
+    transition: transform 0.15s ease;
+}
+
+.cake-icon:hover {
+    transform: scale(1.25);
+}
+
+@media (max-width: 480px) {
+    .top-birthday-text { font-size: 1.25rem; }
+    .top-hint { font-size: 0.85rem; }
 }

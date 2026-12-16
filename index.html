@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Введите имя 💕</title>
+    <title>Введите имя 💘</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,7 +22,6 @@
         const button = document.getElementById('nextBtn');
         const message = document.getElementById('message');
 
-        // Список разрешенных имен (в нижнем регистре)
         const validNames = ['валера', 'валерочка', 'карапуз', 'карпауз'];
 
         function checkName() {
@@ -32,7 +31,6 @@
                 message.textContent = 'Верно, доступ открыт!';
                 message.className = 'message success';
 
-                // Перекидываем на вторую страницу через 1 секунду
                 setTimeout(() => {
                     window.location.href = 'love.html';
                 }, 1000);
@@ -42,10 +40,8 @@
             }
         }
 
-        // По клику на кнопку
         button.addEventListener('click', checkName);
 
-        // По нажатию Enter
         input.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') checkName();
         });
